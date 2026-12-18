@@ -5,6 +5,7 @@ return {
 			lua = { "stylua" },
 			-- Conform will run the first available formatter
 			ruby = { "rubocop" },
+			python = { "ruff" },
 		},
 	},
 }
