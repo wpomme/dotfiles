@@ -4,9 +4,6 @@ return {
 		lazy = false,
 		build = ":TSUpdate",
 		opts = {
-			indent = { enable = true },
-			highlight = { enable = true },
-			folds = { enable = true },
 			-- Supported languages:
 			-- https://github.com/nvim-treesitter/nvim-treesitter/blob/main/SUPPORTED_LANGUAGES.md
 			ensure_installed = {

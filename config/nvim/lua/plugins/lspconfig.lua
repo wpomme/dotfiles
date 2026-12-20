@@ -11,8 +11,6 @@ return {
 				-- options for vim.diagnostic.config()
 				---@type vim.diagnostic.Opts
 				diagnostics = {
-					underline = true,
-					update_in_insert = false,
 					-- virtual_text = false,
 					virtual_text = {
 						spacing = 4,
@@ -152,8 +150,6 @@ return {
 
 			-- Show line diagnostics automatically in hover window
 			-- Ref: https://stackoverflow.com/questions/69290794/nvim-lsp-change-lspconfig-diagnostic-message-location
-			-- 250msカーソルを止めるとdiagnostic.open_floatが動作する
-			vim.o.updatetime = 250
 			vim.cmd([[autocmd CursorHold,CursorHoldI * lua vim.diagnostic.open_float(nil, {focus=false})]])
 
 			if opts.servers["*"] then

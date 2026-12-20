@@ -51,8 +51,8 @@ vim.opt.grepprg = "rg --vimgrep"
 -- edit
 -- アンドゥ履歴をファイルに永続化（再起動後もundoできる）
 vim.opt.undofile = true
--- デフォルト4000ms→300ms（coc.nvimのレスポンスが速くなる）
-vim.opt.updatetime = 300
+-- デフォルト4000ms→250ms（LSP diagnosticのレスポンスが速くなる）
+vim.opt.updatetime = 250
 
 -- split
 -- :vsplitで右側に開く
