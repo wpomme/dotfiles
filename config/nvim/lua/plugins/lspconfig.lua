@@ -106,30 +106,6 @@ return {
 		end,
 		---@param opts table
 		config = function(_, opts)
-			-- setup keymaps (applies to every LSP-attached buffer)
-			vim.api.nvim_create_autocmd("LspAttach", {
-				group = vim.api.nvim_create_augroup("lsp-keymaps", { clear = true }),
-				callback = function(event)
-					local map = function(mode, lhs, rhs, desc)
-						vim.keymap.set(mode, lhs, rhs, { buffer = event.buf, desc = desc })
-					end
-					map("n", "gd", vim.lsp.buf.definition, "Goto Definition")
-					map("n", "gr", vim.lsp.buf.references, "References")
-					map("n", "gI", vim.lsp.buf.implementation, "Goto Implementation")
-					map("n", "gy", vim.lsp.buf.type_definition, "Goto T[y]pe Definition")
-					map("n", "gD", vim.lsp.buf.declaration, "Goto Declaration")
-					map("n", "K", vim.lsp.buf.hover, "Hover")
-					map("n", "gK", vim.lsp.buf.signature_help, "Signature Help")
-					map("i", "<c-k>", vim.lsp.buf.signature_help, "Signature Help")
-					map({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, "Code Action")
-					map("n", "<leader>cc", vim.lsp.codelens.run, "Run Codelens")
-					map("n", "<leader>cC", function()
-						vim.lsp.codelens.enable(true, { bufnr = 0 })
-					end, "Refresh & Display Codelens")
-					map("n", "<leader>cr", vim.lsp.buf.rename, "Rename")
-				end,
-			})
-
 			-- inlay hints
 			if opts.inlay_hints.enabled then
 				vim.api.nvim_create_autocmd("LspAttach", {

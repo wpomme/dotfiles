@@ -6,6 +6,7 @@ vim.opt.backup = false
 vim.opt.swapfile = false
 
 -- Leader
+vim.g.maplocalleader = "\\"
 vim.g.mapleader = " "
 
 -- Interface

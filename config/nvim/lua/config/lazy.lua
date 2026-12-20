@@ -15,12 +15,6 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- Make sure to setup `mapleader` and `maplocalleader` before
--- loading lazy.nvim so that mappings are correct.
--- This is also a good place to setup other settings (vim.opt)
--- vim.g.mapleader = " "
-vim.g.maplocalleader = "\\"
-
 -- Setup lazy.nvim
 require("lazy").setup({
 	spec = {
@@ -36,23 +30,48 @@ require("lazy").setup({
 
 -- telescope.nvim
 local builtin = require("telescope.builtin")
--- find
-vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Telescope find files" })
-vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "Telescope live grep" })
-vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Telescope buffers" })
-vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Telescope help tags" })
--- git
-vim.keymap.set("n", "<leader>gs", "<cmd>Telescope git_status<CR>", { desc = "git status" })
--- search
-vim.keymap.set("n", "<leader>sa", "<cmd>Telescope autocommands<cr>", { desc = "Auto Commands" })
-vim.keymap.set("n", "<leader>sc", builtin.commands, { desc = "Commands" })
-vim.keymap.set("n", "<leader>sch", builtin.command_history, { desc = "Command History" })
-vim.keymap.set("n", "<leader>sk", builtin.keymaps, { desc = "Key Maps" })
 
 -- formatter
 vim.api.nvim_create_autocmd("BufWritePre", {
 	pattern = "*",
 	callback = function(args)
 		require("conform").format({ bufnr = args.buf })
+	end,
+})
+
+-- プラグインによるキーマップはここで設定する
+-- setup keymaps (applies to every LSP-attached buffer)
+vim.api.nvim_create_autocmd("LspAttach", {
+	group = vim.api.nvim_create_augroup("lsp-keymaps", { clear = true }),
+	callback = function(event)
+		local map = function(mode, lhs, rhs, desc)
+			vim.keymap.set(mode, lhs, rhs, { buffer = event.buf, desc = desc })
+		end
+		map("n", "gd", vim.lsp.buf.definition, "Goto Definition")
+		map("n", "gr", vim.lsp.buf.references, "References")
+		map("n", "gI", vim.lsp.buf.implementation, "Goto Implementation")
+		map("n", "gy", vim.lsp.buf.type_definition, "Goto T[y]pe Definition")
+		map("n", "gD", vim.lsp.buf.declaration, "Goto Declaration")
+		map("n", "K", vim.lsp.buf.hover, "Hover")
+		map("n", "gK", vim.lsp.buf.signature_help, "Signature Help")
+		map("i", "<c-k>", vim.lsp.buf.signature_help, "Signature Help")
+		map({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, "Code Action")
+		map("n", "<leader>cc", vim.lsp.codelens.run, "Run Codelens")
+		map("n", "<leader>cC", function()
+			vim.lsp.codelens.enable(true, { bufnr = 0 })
+		end, "Refresh & Display Codelens")
+		map("n", "<leader>cr", vim.lsp.buf.rename, "Rename")
+		-- find
+		map("n", "<leader>ff", builtin.find_files, "Telescope find files")
+		map("n", "<leader>fg", builtin.live_grep, "Telescope live grep")
+		map("n", "<leader>fb", builtin.buffers, "Telescope buffers")
+		map("n", "<leader>fh", builtin.help_tags, "Telescope help tags")
+		-- git
+		map("n", "<leader>gs", "<cmd>Telescope git_status<CR>", "git status")
+		-- search
+		map("n", "<leader>sa", "<cmd>Telescope autocommands<cr>", "Auto Commands")
+		map("n", "<leader>sc", builtin.commands, "Commands")
+		map("n", "<leader>sch", builtin.command_history, "Command History")
+		map("n", "<leader>sk", builtin.keymaps, "Key Maps")
 	end,
 })
