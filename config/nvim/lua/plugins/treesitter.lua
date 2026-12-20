@@ -15,6 +15,7 @@ return {
 				"bash",
 				"basepylight",
 				"c",
+				"cpp",
 				"css",
 				"diff",
 				"dockerfile",

@@ -53,9 +53,6 @@ return {
 								workspace = {
 									checkThirdParty = false,
 								},
-								codeLens = {
-									enable = true,
-								},
 								completion = {
 									callSnippet = "Replace",
 								},
@@ -89,9 +86,11 @@ return {
 					-- Markdown
 					marksman = {},
 					-- Python
-					ruff_lsp = {},
-					pylight = {},
-					basepylight = {},
+					ruff = {},
+					basedpyright = {},
+					-- Ruby (additional)
+					solargraph = {},
+					rubocop = {},
 				},
 				-- you can do any additional lsp server setup here
 				-- return true if you don't want this server to be setup with lspconfig
