@@ -75,3 +75,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		map("n", "<leader>sk", builtin.keymaps, "Key Maps")
 	end,
 })
+
+-- Uses blink.cmp V2
+build = function()
+	require("blink.cmp").build():pwait()
+end
